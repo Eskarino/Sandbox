@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-BnyTyFZV.js";var e=document.querySelector(`#liste`);for(let t of[`bonjour`]){let n=document.createElement(`a`);n.href=`./${t}/`,n.textContent=t;let r=document.createElement(`li`);r.append(n),e.append(r)}

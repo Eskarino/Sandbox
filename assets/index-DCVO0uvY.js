@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-BnyTyFZV.js";var e=(e,t)=>document.getElementById(e).textContent=t;e(`typescript`,`TypeScript : ça marche`);try{let t=await fetch(`./heure.php`);if(!t.ok)throw Error(String(t.status));let{heure:n}=await t.json();e(`php`,`PHP : ça marche, il est ${n} sur le serveur`)}catch{e(`php`,`PHP : pas de réponse`)}
