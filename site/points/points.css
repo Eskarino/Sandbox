@@ -1,0 +1,190 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  --encre: #1d2330;
+  --fond: #eef0f4;
+  --discret: #5a6272;
+}
+
+body {
+  background: var(--fond);
+  color: var(--encre);
+  font: 17px/1.4 ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(24px, env(safe-area-inset-bottom));
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+}
+
+#joueurs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.joueur {
+  background: var(--couleur);
+  color: #fff;
+  border-radius: 18px;
+  padding: 8px;
+  text-align: center;
+}
+
+.joueur:nth-child(1) { --couleur: #2456c7; }
+.joueur:nth-child(2) { --couleur: #b8371f; }
+.joueur:nth-child(3) { --couleur: #1a7048; }
+
+.nom {
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  text-align: center;
+  text-overflow: ellipsis;
+  background: none;
+  border: 0;
+  border-bottom: 1px dashed rgb(255 255 255 / 0.55);
+}
+
+.total {
+  display: block;
+  margin: 10px 0 14px;
+  font-size: clamp(2.5rem, 13vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.total.long {
+  font-size: clamp(1.9rem, 9vw, 4rem);
+}
+
+.pas {
+  display: block;
+  width: 100%;
+  height: 68px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--couleur);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.pas.moins {
+  height: 52px;
+  background: rgb(255 255 255 / 0.18);
+  color: #fff;
+}
+
+.pas:active {
+  transform: scale(0.96);
+}
+
+.saisie {
+  display: block;
+  padding: 10px 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#valider {
+  width: 100%;
+  min-height: 60px;
+  margin-top: 12px;
+  border-radius: 16px;
+  background: var(--encre);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+#valider:disabled {
+  background: #d5d9e1;
+  color: var(--discret);
+  cursor: default;
+}
+
+#annuler,
+#nouvelle {
+  display: block;
+  min-height: 48px;
+  margin: 8px auto 0;
+  padding: 0 16px;
+  background: none;
+  color: var(--discret);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#historique {
+  margin-top: 20px;
+}
+
+#aide {
+  color: var(--discret);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+#manches {
+  list-style: none;
+  padding: 0;
+  margin-top: 8px;
+}
+
+#manches li + li {
+  border-top: 1px solid #d5d9e1;
+}
+
+#manches button {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  background: none;
+  font-size: 1.15rem;
+}
+
+#manches .numero {
+  position: absolute;
+  left: 4px;
+  color: var(--discret);
+  font-size: 0.85rem;
+}
+
+#manches .en-correction {
+  background: #ffe9a8;
+}

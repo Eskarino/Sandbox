@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Points</title>
+    <link rel="stylesheet" href="./points.css" />
+  </head>
+  <body>
+    <main>
+      <section id="joueurs" aria-label="Scores"></section>
+      <button id="valider" type="button"></button>
+      <button id="annuler" type="button" hidden>Annuler la correction</button>
+      <section id="historique">
+        <p id="aide">Touche une manche pour la corriger.</p>
+        <ol id="manches"></ol>
+        <button id="nouvelle" type="button">Nouvelle partie</button>
+      </section>
+    </main>
+    <script type="module" src="./points.ts"></script>
+  </body>
+</html>
